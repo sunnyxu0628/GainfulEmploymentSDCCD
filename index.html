@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gainful Employment Reporting Documentation</title>
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --text:#111827;
+      --border:#e5e7eb;
+      --accent:#2563eb;
+      --warn:#f59e0b;
+      --good:#059669;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:32px 20px 64px;
+    }
+    header{
+      padding:24px;
+      border:1px solid var(--border);
+      background:var(--card);
+      border-radius:12px;
+    }
+    h1{margin:0 0 6px; font-size:28px}
+    .sub{margin:0; color:var(--muted)}
+    .meta-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:12px 16px;
+      margin-top:16px;
+      padding-top:16px;
+      border-top:1px solid var(--border);
+    }
+    .meta{
+      padding:12px 14px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:#f9fafb;
+    }
+    .meta .k{
+      color:var(--muted);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+    .meta .v{
+      margin-top:4px;
+      font-size:14px;
+      font-family:var(--mono);
+      overflow-wrap:anywhere;
+    }
+    nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .pill{
+      padding:8px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:#f3f4f6;
+      font-size:13px;
+      color:var(--text);
+    }
+    .pill:hover{
+      border-color:var(--accent);
+      background:#eef2ff;
+    }
+    section{
+      margin-top:20px;
+      padding:22px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:var(--card);
+    }
+    h2{margin:0 0 12px; font-size:20px}
+    h3{margin:18px 0 8px; font-size:15px; color:#1f2937}
+    .note{
+      border-left:4px solid var(--warn);
+      padding:12px 14px;
+      background:#fffbeb;
+      border-radius:8px;
+      margin:12px 0 16px;
+    }
+    .note.good{
+      border-left-color:var(--good);
+      background:#ecfdf5;
+    }
+    ul, ol{margin:8px 0 0 20px}
+    code, .code{
+      font-family:var(--mono);
+      background:#f3f4f6;
+      border:1px solid var(--border);
+      padding:2px 6px;
+      border-radius:6px;
+      font-size:13px;
+    }
+    .callout{
+      padding:12px 14px;
+      border:1px solid var(--border);
+      background:#f8fafc;
+      border-radius:10px;
+      margin-top:12px;
+    }
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      margin-top:10px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      overflow:hidden;
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--border);
+      vertical-align:top;
+      font-size:14px;
+    }
+    th{
+      background:#f3f4f6;
+      text-align:left;
+      font-size:13px;
+      color:#374151;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+    tr:last-child td{border-bottom:none}
+    .muted{color:var(--muted)}
+    footer{
+      margin-top:24px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+    }
+    @media (max-width:760px){
+      .meta-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header id="top">
+      <h1>Gainful Employment Reporting Documentation</h1>
+      <p class="sub">Comprehensive guide for meeting Gainful Employment reporting requirements</p>
+
+      <div class="meta-grid">
+        <div class="meta">
+          <div class="k">Teams Folder Location</div>
+          <div class="v">
+            <a href="https://sdccd0.sharepoint.com/:f:/r/sites/GainfulEmployment/Shared%20Documents/General?csf=1&web=1&e=qwUC6k"
+              target="_blank" rel="noopener noreferrer">
+              Gainful Employment
+            </a>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="k">Python Script Location</div>
+          <div class="v">CTE Research\GainfulEmployment\Scripts</div>
+        </div>
+
+        <div class="meta">
+          <div class="k">Owner</div>
+          <div class="v">Sunny Xu, qxu@sdccd.edu</div>
+        </div>
+
+        <div class="meta">
+          <div class="k">Last Updated</div>
+          <div class="v">1/26/2026</div>
+        </div>
+
+        <div class="meta">
+          <div class="k">Reporting Deadline</div>
+          <div class="v">Every Oct. 1 (for the prior award year)</div>
+        </div>
+
+        <div class="meta">
+          <div class="k">Submission Platform</div>
+          <div class="v">
+            <a href="https://app.studentclearinghouse.org/nicer/dashboard"
+              target="_blank" rel="noopener noreferrer">
+              National Student Clearinghouse
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Section navigation">
+        <a class="pill" href="#part1">Part 1: Context &amp; Resources</a>
+        <a class="pill" href="#part2">Part 2: Reporting Instructions</a>
+        <a class="pill" href="#part3">Part 3: Errors</a>
+      </nav>
+    </header>
+
+    <section id="part1">
+      <h2>Part 1: Context &amp; Resources</h2>
+
+      <div class="note">
+        <strong>Reporting period example:</strong>
+        The <span class="code">2025</span> reporting period covers the <span class="code">2024–25</span> award year and was due on <span class="code">Oct. 1, 2025</span>.
+      </div>
+
+      <h3>Key references</h3>
+      <ul>
+        <li>
+          <span class="code">
+            <a href="https://sdccd0.sharepoint.com/:x:/s/GainfulEmployment/IQAfJOetZBcGRbaWVgn94aIAATH_ht1a6lQFXgkmUMyHdsQ?e=1wh5xD"
+              target="_blank" rel="noopener noreferrer">
+              FVT_GE_DataElements.xlsx
+            </a>
+          </span>
+          — For each required reporting field, documents which column and which source file/query is used.
+        </li>
+
+        <li>
+          National Student Clearinghouse —
+          <strong>
+            <a href="https://d3opzdukpbxlns.cloudfront.net/2e5e1a29-47e5-4a6f-a1e0-a65920205807/c083a6ee86724f80b63cbdc8515e187e?response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27Completer%2527s%2520List%2520Shortcut%2520Guide.pdf&response-content-type=application%2Fpdf&Expires=1769126400&Signature=E43nMTlZJTLJitN~4TqLehimll2cypWv3LfiA~5s5lt7EvB0zcxbpyW1Hochma46TlTJLbC~rUNxmvzZ4OVwhgHus9qOqh0Pjp4zDHM2uzp9dynIlmRP-Snos7rLSyb4tf0wKY5ucPWhN-CmV0UI9GfMC6MpRD~XBA-hOJ8xWuVs8ImpRVQ0B9X3Cksk3~0Gk~40bnHlwROyspApqYwSxqEvWSoBTQR1mU4UHy5Wl8a5LBPQ~7sLXrijYwRetlcwbY01qlnpHdHrhGox9YOHsHpAqFuPTC0k-kZ-8a7t4cdHeWllr6wSwCMMsGgktVS2u6Si0X7VKebFWioC9PsaSA__&Key-Pair-Id=APKAI33AGAEAYCXFBDTA"
+              target="_blank" rel="noopener noreferrer">
+              FVT/GE Completers List Shortcut Guide
+            </a>
+          </strong>
+        </li>
+
+        <li>
+          National Student Clearinghouse —
+          <strong>
+            <a href="https://d3opzdukpbxlns.cloudfront.net/2e5e1a29-47e5-4a6f-a1e0-a65920205807/d46bc90e55634acfaa79d5ea1df1140c?response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27Clearinghouse%2520FVT-GE%2520Student%2520Level%2520Detail%2520Cohort%2520Specifications.pdf&response-content-type=application%2Fpdf&Expires=1769040000&Signature=UYAVQ6-fDHOHDvSBVJQJM8K3oNHxnFQXg45OE6XcxPoaRkl58TdVVybx57iaHJcE6y3CZFVy4flr1KC6W5ebOD-18FHO~DsgOobNzv1GzZNZX-8jfyNJmdlBuBy7SagyxNNdxEfqRqEOeWhWWjOrRnnAyDYmdkVzhdYyfKTb2k8kGLcITAEiPKeJXLOEj2LdEgMHCDgbdpMa~EncmfHAiTj3JONWsxKZPOExm2nghGIXoErmcO4FH5KhKyxESiFNLq~XFwPRSMTwIzg~3FJxcsiiRGF6XAquXYWRyor1RKrRHYWe1aKITO1Bw98es1udstRaitERmaqrz~bedzP8nA__&Key-Pair-Id=APKAI33AGAEAYCXFBDTA"
+              target="_blank" rel="noopener noreferrer">
+              FVT/GE Student-Level Reporting Specifications
+            </a>
+          </strong>
+        </li>
+
+        <li>
+          National Student Clearinghouse —
+          <strong>
+            <a href="https://d3opzdukpbxlns.cloudfront.net/2e5e1a29-47e5-4a6f-a1e0-a65920205807/9ebc7997d0364e4d92979bf3298234a9?response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27Clearinghouse%2520GE-FVT%2520Program%2520Level%2520Detail%2520Cohort%2520Specifications.pdf&response-content-type=application%2Fpdf&Expires=1769040000&Signature=J3qYDE5EjNwXncOibEAG2W1WwRM46UR6gdxXypJaI-x4IyobNK3GDtmFax3ZSg31Y6l3LtEOHSy1udJsKtrxL3sC067JFFpCBL~Al7rZsnbedZu8wXSpbissmBTGZ~i1sUeAnb8Udx9fTopkoHQwoHRvoMmo6PC6auzxBkqmApdqJPiLY821J1cwZbjyrjwASYQc5Eeu4exZf--ZezexhNB~uPvYlapYZn9K1P-VHs9DEdy5ageekt1oqk2beBpGUPhCyvGdaV2IbXhaiD4j1YUukZENrYyzjn~z18JQbyxOttoYSRNfq8NWfukHLMJ8EQ3Ns1sBg1HCUkgSOnDYfA__&Key-Pair-Id=APKAI33AGAEAYCXFBDTA"
+              target="_blank" rel="noopener noreferrer">
+              FVT/GE Program-Level Reporting Specifications
+            </a>
+          </strong>
+        </li>
+      </ul>
+
+      <h3>Three required submissions</h3>
+      <ol>
+        <li>
+          <strong>Completers List</strong>: List of students who completed a GE Program or an Eligible Non-GE Program during a cohort period as reported by the institution.
+          <ul>
+            <li>We might receive the source list from NSLDS later than expected, so we can start on the rest of the reports first.</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Student Level Reporting</strong>: Student-level information for each student who received Title IV funds while enrolled in a GE or an Eligible Non-GE Program during an award year.
+          <ul>
+            <li>
+              See
+              <span class="code">
+                <a href="https://sdccd0.sharepoint.com/:x:/s/GainfulEmployment/IQAfJOetZBcGRbaWVgn94aIAATH_ht1a6lQFXgkmUMyHdsQ?e=1wh5xD"
+                  target="_blank" rel="noopener noreferrer">
+                  FVT_GE_DataElements.xlsx
+                </a>
+              </span>
+              → tab <strong>Student Level Reporting</strong> for required elements, column mapping, and definitions.
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Program Level Reporting</strong>: Program-level totals related to student financial aid, debt, and institutional cost.
+          <ul>
+            <li>
+              See
+              <span class="code">
+                <a href="https://sdccd0.sharepoint.com/:x:/s/GainfulEmployment/IQAfJOetZBcGRbaWVgn94aIAATH_ht1a6lQFXgkmUMyHdsQ?e=1wh5xD"
+                  target="_blank" rel="noopener noreferrer">
+                  FVT_GE_DataElements.xlsx
+                </a>
+              </span>
+              → tab <strong>Program Level Reporting</strong> for required elements, mapping, and definitions.
+            </li>
+            <li><strong>Important:</strong> Program Level Reporting is enabled after NSC accepts the most recently completed award year file in your Student Level Report.</li>
+            <li><strong>Note:</strong> Start catalog work while Student Level Reporting is in progress.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="part2">
+      <h2>Part 2: Reporting Instructions</h2>
+
+      <h3>Step 0: Before you begin</h3>
+      <div class="callout">
+        <p class="muted">
+          Log in to
+          <a href="https://app.studentclearinghouse.org/nicer/dashboard" target="_blank" rel="noopener noreferrer">
+            National Student Clearinghouse
+          </a>
+          to complete the following sections:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Qualifying Graduate Programs</strong>
+            <ul>
+              <li>A Qualifying Graduate Program (QGP) is a program (often medical/clinical) with mandatory post-graduation training required for licensure, which can depress early earnings before growth.</li>
+              <li><strong>SDCCD:</strong> Programs should be marked as <strong>“does not qualify”</strong>.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Graduated Status Reconciliation</strong>
+            <ul>
+              <li>Review the updated list of student records that received a degree but do not have a <span class="code">G</span> (Graduated) Program Enrollment Status reported.</li>
+              <li>Update <strong>Program Status</strong> and <strong>Program Status Effective Date</strong> accordingly.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <h3>Step 1: Completers List</h3>
+      <div class="note">
+        <strong>To be added.</strong>
+      </div>
+
+      <h3>Step 2: Student Level Reporting</h3>
+
+      <h3>2.1 Download Student Cohort Files from NSC</h3>
+      <ol>
+        <li>
+          Log in to
+          <a href="https://app.studentclearinghouse.org/nicer/dashboard" target="_blank" rel="noopener noreferrer">
+            National Student Clearinghouse
+          </a>
+        </li>
+        <li>
+          Select <strong>Student Level Report</strong> and download:
+          <ul>
+            <li><strong>Recently Generated Student Cohort File</strong></li>
+            <li><strong>Newly Reportable Programs Cohort File</strong></li>
+          </ul>
+        </li>
+        <li>
+          Save files to the Gainful Employment Student Level folder (in corresponding college folders):
+          <a href="https://sdccd0.sharepoint.com/:f:/r/sites/GainfulEmployment/Shared%20Documents/General/Student%20Level?csf=1&web=1&e=18P240"
+             target="_blank" rel="noopener noreferrer">
+            Student Level (Teams)
+          </a>
+        </li>
+      </ol>
+
+      <h3>2.2 Download all relevant CS queries</h3>
+      <p>See <span class="code">FVT_GE_DataElements.xlsx</span> for details on what each query provides. Typical files include:</p>
+      <ul>
+        <li><span class="code">X_SR_FVTGE_STUDENT_ANNUAL_AWD_*College*_*Year*.xlsx</span></li>
+        <li><span class="code">X_SR_FVTGE_STUDENT_ANNUAL_BUDG_*College*_*Year*.xlsx</span></li>
+        <li><span class="code">X_SR_FVTGE_STUDENT_ANNUAL_FEES_*College*_*Year*.xlsx</span></li>
+        <li><span class="code">X_SR_FVTGE_STUDENT_*College*_*Year*.xlsx</span></li>
+        <li><span class="code">X_SR_FVTGE_STUDENT_TOTAL_AWARD_*College*_*Year*.xlsx</span></li>
+        <li><span class="code">X_SR_FVTGE_STUDENT_TOTAL_FEES_*College*_*Year*.xlsx</span></li>
+      </ul>
+
+      <div class="note good">
+        <strong>Contact / Source:</strong> Queries are usually provided by Victor Devore (<span class="code">vdevore@sdccd.edu</span>), Student Services.
+      </div>
+
+      <h3>2.3 Run Python notebook to generate final student-level files</h3>
+      <ol>
+        <li>Open notebook: <span class="code">CTE Research\GainfulEmployment\Scripts\Student_Level_Reporting_Gainful_Employment.ipynb</span></li>
+        <li>Update configuration / file paths (only configuration updates should be needed)</li>
+        <li>Run the notebook end-to-end</li>
+        <li>
+          Final output files will be saved in the
+          <a href="https://sdccd0.sharepoint.com/:f:/r/sites/GainfulEmployment/Shared%20Documents/General/Student%20Level?csf=1&web=1&e=cAZksf"
+             target="_blank" rel="noopener noreferrer">
+            Shared Teams Folder
+          </a>
+          in the corresponding reporting period and college folder.
+        </li>
+      </ol>
+
+      <h3>2.3a Student-Level Logic &amp; Key Flags (SDCCD Implementation)</h3>
+      <p>
+        The following student-level fields involve institution-specific logic, interpretation, or exceptions.
+        These fields are documented here to support review, audits, and future maintenance.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Record Type</th>
+            <th>SDCCD Logic</th>
+            <th>Source / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Invalid Flag</strong></td>
+            <td>TA, AA</td>
+            <td>
+              <ul>
+                <li><span class="code">T</span> if Title IV Aid = T or record not found</li>
+                <li><span class="code">R</span> if GE Program = N and Attendance Status = W</li>
+                <li><span class="code">N</span> otherwise</li>
+              </ul>
+            </td>
+            <td>Derived in Python from <span class="code">X_SR_FVTGE_STUDENT_*College*_*Year*</span></td>
+          </tr>
+
+          <tr>
+            <td><strong>GE Program Flag</strong></td>
+            <td>TA, AA</td>
+            <td>
+              If Published Length of Program &lt; 16 weeks → <span class="code">N</span>;
+              else if program is GE → <span class="code">Y</span>;
+              otherwise <span class="code">N</span>
+            </td>
+            <td>Derived in Python from <span class="code">X_SR_FVTGE_STUDENT_*College*_*Year*</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Important reporting note:</strong>
+        TA records are reported at the student level, not the student–program level.
+        For students enrolled in multiple programs, TA financial amounts are repeated across programs.
+        SDCCD cannot differentiate TA amounts by program; related 5055 warnings were reviewed and intentionally acknowledged.
+      </div>
+
+      <h3>2.4 Upload output files to NSC</h3>
+      <div class="callout">
+        <p><strong>Mandated file naming conventions</strong></p>
+        <ul>
+          <li>
+            Regular student-level file: <span class="code">6digitOPEID_AwardYear</span>
+            <div class="muted">Example: <span class="code">123456_20242025.csv</span></div>
+          </li>
+          <li>
+            Newly Reportable Programs file: <span class="code">6digitOPEID_NewlyReportablePrograms</span>
+            <div class="muted">Example: <span class="code">123456_NewlyReportablePrograms.csv</span></div>
+          </li>
+        </ul>
+
+        <table aria-label="OPEID by college">
+          <thead>
+            <tr>
+              <th>College</th>
+              <th>6-digit OPEID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>City</td><td><span class="code">001273</span></td></tr>
+            <tr><td>Mesa</td><td><span class="code">001275</span></td></tr>
+            <tr><td>Miramar</td><td><span class="code">011820</span></td></tr>
+          </tbody>
+        </table>
+
+        <p class="muted" style="margin-top:10px;">
+          After submission, review NSC feedback and complete any required <strong>Data Corrections</strong>.
+        </p>
+      </div>
+
+      <h3>Step 3: Program Level Reporting</h3>
+
+      <h3>3.1 Licensure field: “Program Prepares Students for Licensure in State of Main Campus”</h3>
+      <div class="note">
+        This field is completed via a <strong>manual catalog review each year</strong>. Start this while Student Level Reporting is in progress.
+        Output should be reviewed/validated by <strong>Shelly Hess</strong> (<span class="code">shess@sdccd.edu</span>), Instructional Services.
+      </div>
+
+      <ol>
+        <li>Create folder: <span class="code">CTE Research\GainfulEmployment\Catalogs\{award-year}</span>
+          <div class="muted">Example folder name: <span class="code">2024-25</span></div>
+        </li>
+        <li>Inside it, create:
+          <ul>
+            <li><span class="code">Raw_Catalogs</span> (store raw catalog PDFs)</li>
+            <li><span class="code">Program meet Licensure Requirement</span> (store final outputs)</li>
+          </ul>
+        </li>
+        <li>
+          Download catalogs for the three credit colleges from:
+          <a href="https://www.sdccd.edu/students/college-catalogs/index.aspx" target="_blank" rel="noopener noreferrer">
+            SDCCD College Catalogs
+          </a>
+          and save PDFs in <span class="code">Raw_Catalogs</span>.
+        </li>
+        <li>
+          Open notebook: <span class="code">CTE Research\GainfulEmployment\Scripts\Extract_catalog.ipynb</span>
+          <ul>
+            <li>Update the input path to the new catalogs folder</li>
+            <li>Update the output path to the final output folder</li>
+          </ul>
+        </li>
+        <li>
+          Manually identify where the program listings begin/end in the catalog to reduce processing time:
+          <ul>
+            <li>Set <strong>start page</strong> and <strong>end page</strong> in the notebook</li>
+          </ul>
+        </li>
+        <li>Run the notebook</li>
+        <li>Output files will be saved in <span class="code">Program meet Licensure Requirement</span></li>
+      </ol>
+
+      <h3>3.2 Download Program Level Files from NSC</h3>
+      <ol>
+        <li>
+          Log in to
+          <a href="https://app.studentclearinghouse.org/nicer/dashboard" target="_blank" rel="noopener noreferrer">
+            National Student Clearinghouse
+          </a>
+        </li>
+        <li>Select <strong>Program Level Report</strong> and download the cohort files.</li>
+        <li>
+          Save files to the Gainful Employment Program Level folder (in corresponding college folders).
+        </li>
+      </ol>
+
+      <h3>3.3 Download CS query file</h3>
+      <ol>
+        <li>Download: <span class="code">ACAD_PLANS_CIP-GE_List_XXX.xlsx</span></li>
+        <li>
+          Upload to the Teams folder:
+          <a href="https://sdccd0.sharepoint.com/:f:/r/sites/GainfulEmployment/Shared%20Documents/General/Program%20Level/Query?csf=1&web=1&e=4MB3fN"
+             target="_blank" rel="noopener noreferrer">
+            Program Level / Query
+          </a>
+        </li>
+      </ol>
+
+      <div class="note good">
+        <strong>Contact / Source:</strong> Queries are usually provided by Victor Devore (<span class="code">vdevore@sdccd.edu</span>), Student Services.
+      </div>
+
+      <h3>3.4 Run Python notebook to generate final program-level files</h3>
+      <ol>
+        <li>Open notebook: <span class="code">CTE Research\GainfulEmployment\Scripts\Program_Level_Reporting_Gainful_Employment.ipynb</span></li>
+        <li>Update configuration / file paths (only configuration updates should be needed)</li>
+        <li>Run the notebook end-to-end</li>
+        <li>
+          Final output files will be saved in the
+          <a href="https://sdccd0.sharepoint.com/:f:/r/sites/GainfulEmployment/Shared%20Documents/General/Program%20Level/To%20be%20Submitted?csf=1&web=1&e=w4CbXL"
+             target="_blank" rel="noopener noreferrer">
+            Program Level / To be Submitted
+          </a>
+          folder in the corresponding reporting period and college folder.
+        </li>
+      </ol>
+
+      <h3>3.4a Program-Level Logic &amp; Key Flags (SDCCD Implementation)</h3>
+      <p>
+        The following program-level fields involve institution-specific logic, interpretation, or exceptions.
+        These fields are documented here to support review, audits, and future maintenance.
+      </p>
+
+      <div class="callout">
+        <ul>
+          <li><strong>Programmatically Accredited Indicator:</strong> All <span class="code">Y</span></li>
+          <li><strong>Accrediting Agency Name:</strong> All <span class="code">ACCJC</span></li>
+          <li><strong>Liberal Arts Bachelor’s Degree Program at Proprietary Institution:</strong> All <span class="code">N</span></li>
+          <li>
+            <strong>Gainful Employment Program Flag:</strong>
+            Merge <span class="code">ACAD_PLANS_CIP-GE_List</span> using common fields:
+            <span class="code">College</span>, <span class="code">CIP Code</span>, <span class="code">Credential Level</span>,
+            <span class="code">Published Length of Program Measurement</span>, <span class="code">Published Length of Program</span>.
+            <ul>
+              <li>Add column <span class="code">FA Eligible</span></li>
+              <li>If <span class="code">Credential Level</span> is not <span class="code">01</span> → GE Program Flag = <span class="code">N</span></li>
+              <li>If <span class="code">Credential Level</span> = <span class="code">01</span> and <span class="code">FA Eligible</span> = <span class="code">N</span> → GE Program Flag = <span class="code">N</span></li>
+              <li>If record not found during merge → Invalid Flag = <span class="code">Y</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <h3>3.5 Assign values: “Program Prepares Students for Licensure in State of Main Campus”</h3>
+      <ol>
+        <li>
+          Go to licensure folder for the reporting year:
+          <a href="https://sdccd0.sharepoint.com/:f:/r/sites/GainfulEmployment/Shared%20Documents/General/Licensure?csf=1&web=1&e=uDkC1Y"
+             target="_blank" rel="noopener noreferrer">
+            Licensure (Teams)
+          </a>
+        </li>
+        <li>Filter for programs marked <strong>Yes</strong> in Step 3.1.</li>
+        <li>
+          Look up the program CIP code in <span class="code">ACAD_PLANS_CIP-GE_List</span>, then find the matching record in the program-level report file and set Licensure = <span class="code">Y</span>. Mark the rest as <span class="code">N</span>.
+        </li>
+        <li>
+          Matching fields must align: <span class="code">CIP Code</span>, <span class="code">Credential Level</span>,
+          <span class="code">Published Length of Program Measurement</span>, <span class="code">Published Length of Program</span>.
+        </li>
+      </ol>
+    </section>
+
+    <section id="part3">
+      <h2>Part 3: Student &amp; Program Level Report Errors and Warnings</h2>
+
+      <div class="note">
+        After uploading Program Level Report files, you may receive:
+        <strong>“More than one record for the same CIP Code-Credential level combination”</strong> (Error Code: 6006),
+        because more than one program falls under the same CIP code and credential level.
+        <br /><br />
+        To resolve:
+        <ol>
+          <li>
+            Go to the final output file from Step 3.4:
+            <a href="https://sdccd0.sharepoint.com/:f:/r/sites/GainfulEmployment/Shared%20Documents/General/Program%20Level/To%20be%20Submitted?csf=1&web=1&e=w4CbXL"
+               target="_blank" rel="noopener noreferrer">
+              Program Level / To be Submitted
+            </a>
+          </li>
+          <li>Filter where <span class="code">Invalid Flag = Y</span>, and exclude those from “Include”.</li>
+          <li>
+            If multiple valid records remain for that CIP+credential+length combination, select the one with the highest
+            <strong>Enrolled Students Count</strong> (NSC).
+          </li>
+        </ol>
+      </div>
+
+      <div class="note">
+        After uploading Student Level and Program Level Report files, the
+        <a href="https://app.studentclearinghouse.org/nicer/dashboard" target="_blank" rel="noopener noreferrer">
+          National Student Clearinghouse
+        </a>
+        processes the data and validates it against strict field-level definitions and reporting standards defined under the
+        Financial Value Transparency and Gainful Employment (FVT/GE) regulations.
+      </div>
+
+      <h3>How NSC Validations Work</h3>
+      <p>
+        During processing, the Clearinghouse may flag <strong>errors</strong> or <strong>warnings</strong>:
+      </p>
+      <ul>
+        <li><strong>Errors</strong> indicate issues that <strong>must be corrected</strong> before the report can be finalized.</li>
+        <li><strong>Warnings</strong> highlight records requiring review; warnings can be <strong>acknowledged</strong> to proceed.</li>
+      </ul>
+
+      <h3>Resolution Workflow</h3>
+      <ol>
+        <li>Review all reported errors and warnings in the NSC dashboard.</li>
+        <li>Correct all <strong>errors</strong> in the source data and re-upload affected files.</li>
+        <li>Review and acknowledge <strong>warnings</strong> as appropriate.</li>
+        <li>Once all errors across <strong>all award years</strong> are resolved, accept the files in NSC to finalize.</li>
+        <li>After acceptance, request that NSC transmit finalized data to <strong>NSLDS</strong>.</li>
+      </ol>
+
+      <h3>Error Log</h3>
+      <ul>
+        <li>
+          <strong>Program status mismatch</strong> (e.g., program reported with an <span class="code">X</span> or <span class="code">Z</span> enrollment status)
+          <ul>
+            <li><span class="code">X</span> (Never Attended): Student never attended the institution.</li>
+            <li><span class="code">Z</span> (No Record Found): Student record not found in NSLDS.</li>
+          </ul>
+        </li>
+        <li><strong>Program not recognized</strong> as a currently existing, school-certified program for the student.</li>
+        <li><strong>Student identifier mismatch</strong> (First Name, Last Name, Date of Birth, or SSN does not match NSLDS records).</li>
+      </ul>
+
+      <h3>Reference Guides for Error Resolution</h3>
+      <ul>
+        <li>
+          <a href="https://help.studentclearinghouse.org/compliancecentral/knowledge-base/student-level-report-errors-warnings-resolution/"
+             target="_blank" rel="noopener noreferrer">
+            Student Level Report Errors &amp; Warnings Resolution (NSC)
+          </a>
+        </li>
+        <li>
+          <a href="https://help.studentclearinghouse.org/compliancecentral/knowledge-base/program-level-report-errors-resolution/"
+             target="_blank" rel="noopener noreferrer">
+            Program Level Report Errors &amp; Warnings Resolution (NSC)
+          </a>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <strong>Best practice:</strong> Maintain an internal log documenting each error/warning, including reporting year, college, error message, root cause, and resolution steps.
+      </div>
+    </section>
+
+    <footer>
+      SDCCD — Gainful Employment Reporting Documentation • Maintained by Sunny Xu
+    </footer>
+  </div>
+</body>
+</html>
